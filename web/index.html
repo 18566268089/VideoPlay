@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="terracotta">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta id="browser-theme" name="theme-color" content="#F6F3EE"><title>VideoPlay · 随身影库</title>
+  <link id="app-icon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23102522'/%3E%3Cpath d='M18 12L36 24L18 36Z' fill='%23b5f36b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="shell">
+  <header id="home-header"><a class="brand" href="#" id="brand-home"><span class="logo">▶</span><span>VideoPlay</span></a><details id="add-menu" class="add-menu"><summary aria-label="添加视频" title="添加视频">＋</summary><div class="add-menu-items"><button id="scan">▱ 扫描视频目录</button><button id="open-files">▧ 打开视频文件</button></div></details></header>
+  <nav id="home-tabs" class="tabs"><button data-tab="library" class="active">视频库 <span id="library-count">0</span></button><button data-tab="playlists">播放列表 <span id="playlist-count">0</span></button><button data-tab="settings">设置</button></nav>
+  <section id="library-panel" class="panel">
+    <div id="library-toolbar" class="context-toolbar">
+      <div id="library-browse-toolbar" class="toolbar-state"><div class="toolbar-title"><span class="nav-slot"><button id="back-folders" class="context-icon" aria-label="返回文件夹" hidden>‹</button></span><h2 id="library-heading">我的文件夹</h2></div><button id="select-mode">多选</button></div>
+      <div id="library-selection-toolbar" class="toolbar-state" hidden><div class="toolbar-title"><button id="selection-exit" class="context-icon" aria-label="退出多选">×</button><span id="selection-count" class="selection-title" role="status">已选 0 项</span></div><button id="select-all" class="select-all-action">全选</button></div>
+    </div>
+    <label class="search collection-search">⌕ <input id="search" placeholder="搜索视频或文件夹" aria-label="搜索视频"></label>
+    <div class="collection-meta"><div id="sources"></div><select id="sort" aria-label="排序"><option value="name">名称排序</option><option value="recent">最近添加</option><option value="size">文件大小</option></select></div>
+    <div id="track-list" class="list-viewport" tabindex="0" role="region" aria-label="视频库内容"></div>
+  </section>
+  <section id="playlists-panel" class="panel" hidden><div class="section-head"><h2 id="playlist-heading">为喜欢的内容分个组</h2><button class="accent" id="new-playlist">＋ 新建</button></div><div id="playlist-list" class="list-viewport" tabindex="0" role="region" aria-label="播放列表"></div></section>
+  <section id="playlist-detail-panel" class="detail-page" hidden aria-label="播放列表详情">
+    <div class="detail-topbar"><button id="back-list" class="back-button">‹ 播放列表</button><a class="detail-brand" href="#" id="detail-home"><span class="logo">▶</span>VideoPlay</a><details id="playlist-menu" class="overflow-menu"><summary aria-label="管理播放列表">⋯</summary><div class="menu-items"><button id="rename-list">重命名</button><button id="cover-list">更换封面</button><button id="edit-tracks">编辑视频</button><button id="delete-list" class="danger">删除列表</button></div></details></div>
+    <div id="playlist-detail"></div>
+    <div class="playlist-collection-head">
+      <div id="playlist-toolbar" class="context-toolbar">
+        <div id="playlist-browse-toolbar" class="toolbar-state"><h2>视频 <span id="detail-count" class="count-badge">0</span></h2><button id="playlist-select-mode">多选</button></div>
+        <div id="playlist-selection-toolbar" class="toolbar-state" hidden><div class="toolbar-title"><button id="playlist-selection-exit" class="context-icon" aria-label="退出多选">×</button><span id="playlist-selection-count" class="selection-title" role="status">已选 0 项</span></div><button id="playlist-select-all" class="select-all-action">全选</button></div>
+      </div>
+      <label class="search collection-search">⌕ <input id="playlist-search" placeholder="搜索列表中的视频" aria-label="搜索列表中的视频"></label>
+      <div class="collection-meta"><span id="playlist-result-count">0 个视频</span><select id="playlist-sort" aria-label="列表排序"><option value="manual">列表顺序</option><option value="name">名称排序</option><option value="recent">最近添加</option><option value="size">文件大小</option></select></div>
+    </div>
+    <div id="playlist-tracks" class="list-viewport" tabindex="0" role="region" aria-label="列表中的视频"></div>
+  </section>
+  <section id="settings-panel" class="panel" hidden><div class="page-heading"><h2>设置</h2></div><div id="settings-scroll" class="list-viewport" tabindex="0" role="region" aria-label="设置选项"><button id="theme-picker-open" class="setting theme-setting-entry" aria-haspopup="dialog"><span><strong>主题配色</strong><small>切换应用的整体配色</small></span><span class="theme-entry-value"><span id="theme-current-swatch" aria-hidden="true"></span><span id="current-theme">暖砂陶橙</span><span aria-hidden="true">›</span></span></button><h3 class="settings-subtitle">播放设置</h3><div class="setting"><span>默认倍速</span><select id="default-speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></div><div class="setting"><span>睡眠定时 <small>到时暂停播放 · <span id="sleep-status">定时未开启</span></small></span><select id="sleep"><option value="0">关闭</option><option value="15">15 分钟</option><option value="30">30 分钟</option><option value="60">60 分钟</option></select></div><div class="setting"><span>播放列表备份 <small>不包含视频原文件</small></span><div><button id="export">导出</button><button id="import">导入</button></div></div><p class="help">视频文件保留在原目录。移动或删除后，请重新扫描。格式支持取决于设备解码器；桌面预览使用浏览器解码。安卓听音频支持后台与锁屏控制。</p><p id="storage-status" class="help"></p></div></section>
+  <section id="now-playing" hidden><div class="section-head"><div><div class="eyebrow" id="mode-label">NOW PLAYING</div><h2 id="playing-title"></h2></div><button id="collapse-player" aria-label="折叠播放器">⌄</button></div><div id="visual"><video id="video" playsinline preload="metadata"></video><div id="audio-art" hidden><span>♫</span><p>听见画面之外</p></div></div><div id="timeline"><input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="播放进度"><div><span id="elapsed">0:00</span><span id="duration">0:00</span></div></div><div class="transport"><button id="shuffle" title="乱序" aria-label="乱序">⤨</button><button id="prev" aria-label="上一首">⏮</button><button id="toggle" class="play" aria-label="播放或暂停">▶</button><button id="next" aria-label="下一首">⏭</button><button id="repeat" title="循环模式" aria-label="循环模式">↻</button></div><div class="player-tools"><button id="audio-mode">♫ 听音频</button><select id="speed" aria-label="播放倍速"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select><button id="subtitle">字幕</button><button id="pip" hidden>小窗</button><button id="fullscreen">⛶ 全屏</button><label class="volume">音量<input id="volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="音量"></label></div><div id="queue"></div></section>
+</main>
+<div id="bottom-dock" class="bottom-dock">
+  <section id="selection-bar" class="context-batch-bar" aria-label="批量添加视频" hidden><span id="selection-hint">请选择视频</span><button id="batch-add" class="primary" disabled>添加到播放列表</button></section>
+  <section id="playlist-selection-bar" class="context-batch-bar" aria-label="批量管理播放列表" hidden><span id="playlist-selection-hint">请选择视频</span><button id="playlist-remove-selected" class="danger" disabled>从列表移除</button></section>
+<aside id="mini" hidden><button id="expand-player"><span class="mini-art">▶</span><span class="mini-copy"><span id="mini-title"></span><small id="mini-time">0:00 / 0:00</small></span></button><input id="mini-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="迷你播放器进度"><button id="mini-toggle" aria-label="播放或暂停">▶</button><button id="mini-next" aria-label="下一项">⏭</button></aside>
+</div>
+<dialog id="theme-dialog" class="theme-dialog" aria-labelledby="theme-heading"><div class="theme-heading"><div><h2 id="theme-heading">主题配色</h2><p class="help">选择后立即生效，并自动保存。</p></div><button id="theme-picker-close" aria-label="关闭主题选择">✕</button></div><div id="theme-grid" class="theme-grid" role="group" aria-label="主题配色"></div></dialog>
+<dialog id="dialog"><form method="dialog"><div id="dialog-body"></div><div class="dialog-actions"><button value="cancel">取消</button><button class="primary" id="dialog-ok" value="ok">确定</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="folder-input" webkitdirectory multiple hidden><input type="file" id="files-input" accept="video/*,.mkv,.avi,.ts,.m2ts,.flv,.wmv" multiple hidden><input type="file" id="image-input" accept="image/*" hidden><input type="file" id="subtitle-input" accept=".srt,.vtt" hidden><input type="file" id="import-input" accept="application/json,.json" hidden>
+<script defer src="core.shared.js"></script>
+<script defer src="app.js"></script>
+</body></html>

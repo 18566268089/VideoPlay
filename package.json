@@ -1,0 +1,4 @@
+{
+  "name": "videoplay", "version": "0.2.7", "private": true, "type": "module",
+  "scripts": { "start": "node scripts/preview.mjs", "test": "node --test tests/*.test.mjs", "check": "node --check web/app.js && node --check web/core.js && node --check web/core.shared.js && node --check scripts/preview.mjs" }
+}
